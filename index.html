@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ServiBarMan Perú | Barras Móviles y Bartenders Premium</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* Variables de color según la paleta solicitada */
+        :root {
+            --bg-main: #0B0C10;
+            --bg-card: #1F2833;
+            --accent-neon: #ddb500;
+            --accent-muted: #947a05;
+            --text-light: #F5F5F5;
+            --text-muted: #C5C6C7;
+            --transition-smooth: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        /* Resets & Estilos Generales */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, .font-accent {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Navbar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(11, 12, 16, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(102, 252, 241, 0.1);
+            transition: var(--transition-smooth);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-light);
+            font-weight: 700;
+        }
+
+        .logo span {
+            color: var(--accent-neon);
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .nav-link {
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            transition: var(--transition-smooth);
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent-neon);
+            transition: var(--transition-smooth);
+        }
+
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        .nav-link:hover {
+            color: var(--accent-neon);
+        }
+
+        /* Botón Estilo */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 0.8rem 1.6rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-family: 'Space Grotesk', sans-serif;
+            transition: var(--transition-smooth);
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-neon {
+            background-color: transparent;
+            color: var(--accent-neon);
+            border: 2px solid var(--accent-neon);
+            box-shadow: 0 0 10px rgba(102, 252, 241, 0.1);
+        }
+
+        .btn-neon:hover {
+            background-color: var(--accent-neon);
+            color: var(--bg-main);
+            box-shadow: 0 0 20px rgba(102, 252, 241, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .btn-solid {
+            background-color: var(--accent-neon);
+            color: var(--bg-main);
+            box-shadow: 0 4px 15px rgba(102, 252, 241, 0.3);
+        }
+
+        .btn-solid:hover {
+            background-color: #52ebd3;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 252, 241, 0.5);
+        }
+
+        /* Menu Hamburguesa */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            cursor: pointer;
+        }
+
+        .menu-toggle span {
+            width: 28px;
+            height: 3px;
+            background-color: var(--text-light);
+            border-radius: 2px;
+            transition: var(--transition-smooth);
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: 100px;
+            background: linear-gradient(135deg, rgba(11, 12, 16, 0.95) 40%, rgba(31, 40, 51, 0.4)), 
+                        url('https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&q=80&w=1920') no-repeat center center/cover;
+            overflow: hidden;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 150px;
+            background: linear-gradient(to top, var(--bg-main), transparent);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            max-width: 700px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(102, 252, 241, 0.1);
+            border: 1px solid rgba(102, 252, 241, 0.3);
+            color: var(--accent-neon);
+            padding: 6px 16px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            line-height: 1.15;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-title span {
+            color: transparent;
+            -webkit-text-stroke: 1px var(--accent-neon);
+            text-shadow: 0 0 10px rgba(102, 252, 241, 0.2);
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            margin-bottom: 2.5rem;
+            max-width: 600px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.2rem;
+            flex-wrap: wrap;
+        }
+
+        /* Section Title Global */
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-tag {
+            color: var(--accent-neon);
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            font-weight: 600;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            color: var(--text-light);
+        }
+
+        /* Sección de Paquetes */
+        .packages {
+            padding: 100px 0;
+            position: relative;
+        }
+
+        .packages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .package-card {
+            background-color: var(--bg-card);
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid rgba(197, 198, 199, 0.1);
+            transition: var(--transition-smooth);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .package-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(102, 252, 241, 0.4);
+            box-shadow: 0 10px 30px rgba(102, 252, 241, 0.05);
+        }
+
+        .package-img-container {
+            height: 220px;
+            position: relative;
+            overflow: hidden;
+            background-color: #12161a; /* Color de respaldo mientras carga la imagen */
+        }
+
+        .package-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+            transition: var(--transition-smooth);
+        }
+
+        .package-card:hover .package-img {
+            transform: scale(1.08);
+        }
+
+        .package-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--bg-main);
+            color: var(--accent-neon);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            border: 1px solid var(--accent-neon);
+            z-index: 5;
+        }
+
+        .package-content {
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .package-title {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .package-price {
+            font-size: 1.8rem;
+            color: var(--accent-neon);
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .package-price span {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        .package-features {
+            margin-bottom: 2rem;
+            flex-grow: 1;
+        }
+
+        .package-features li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 0.8rem;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .package-features i {
+            color: var(--accent-neon);
+            font-size: 1rem;
+        }
+
+        /* Formulario de Cotización */
+        .booking {
+            padding: 100px 0;
+            background: linear-gradient(180deg, var(--bg-main) 0%, #12161A 100%);
+            position: relative;
+        }
+
+        .booking-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .booking-info h3 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .booking-info p {
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+        }
+
+        .benefit-item {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 1.5rem;
+        }
+
+        .benefit-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(102, 252, 241, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent-neon);
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .benefit-text h4 {
+            font-size: 1.1rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .benefit-text p {
+            font-size: 0.9rem;
+            margin-bottom: 0;
+        }
+
+        .booking-form-container {
+            background-color: var(--bg-card);
+            padding: 2.5rem;
+            border-radius: 20px;
+            border: 1px solid rgba(102, 252, 241, 0.15);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .form-group-full {
+            grid-column: span 2;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-label {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .form-input, .form-select {
+            background-color: var(--bg-main);
+            border: 1px solid rgba(197, 198, 199, 0.2);
+            padding: 0.9rem 1rem;
+            border-radius: 8px;
+            color: var(--text-light);
+            font-family: inherit;
+            font-size: 0.95rem;
+            transition: var(--transition-smooth);
+            width: 100%;
+        }
+
+        .form-input:focus, .form-select:focus {
+            outline: none;
+            border-color: var(--accent-neon);
+            box-shadow: 0 0 10px rgba(102, 252, 241, 0.2);
+        }
+
+        .form-select option {
+            background-color: var(--bg-card);
+            color: var(--text-light);
+        }
+
+        /* Footer */
+        .footer {
+            background-color: var(--bg-main);
+            border-top: 1px solid rgba(197, 198, 199, 0.1);
+            padding: 80px 0 30px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr repeat(3, 1fr);
+            gap: 3rem;
+            margin-bottom: 4rem;
+        }
+
+        .footer-logo-desc p {
+            color: var(--text-muted);
+            margin-top: 1rem;
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 12px;
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            background-color: rgba(197, 198, 199, 0.05);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            transition: var(--transition-smooth);
+        }
+
+        .social-link:hover {
+            background-color: var(--accent-neon);
+            color: var(--bg-main);
+            transform: translateY(-3px);
+        }
+
+        .footer-title {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 30px;
+            height: 2px;
+            background-color: var(--accent-neon);
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            transition: var(--transition-smooth);
+            font-size: 0.95rem;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-neon);
+            padding-left: 5px;
+        }
+
+        .contact-info li {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 1rem;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .contact-info i {
+            color: var(--accent-neon);
+            margin-top: 4px;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(197, 198, 199, 0.05);
+            padding-top: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .footer-bottom p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .booking-wrapper {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            .nav-menu {
+                position: fixed;
+                top: 75px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 75px);
+                background-color: var(--bg-main);
+                flex-direction: column;
+                justify-content: center;
+                gap: 2.5rem;
+                transition: var(--transition-smooth);
+                z-index: 999;
+                border-top: 1px solid rgba(102, 252, 241, 0.1);
+            }
+
+            .nav-menu.active {
+                left: 0;
+            }
+
+            .menu-toggle {
+                display: flex;
+            }
+
+            .menu-toggle.active span:nth-child(1) {
+                transform: rotate(45deg) translate(6px, 6px);
+            }
+
+            .menu-toggle.active span:nth-child(2) {
+                opacity: 0;
+            }
+
+            .menu-toggle.active span:nth-child(3) {
+                transform: rotate(-45deg) translate(6px, -7px);
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-group-full {
+                grid-column: span 1;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header / Navbar -->
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                <i class="fa-solid fa-martini-glass-citrus"></i> ServiBarMan<span>.PE</span>
+            </a>
+            
+            <nav class="nav-menu" id="navMenu">
+                <a href="#" class="nav-link active">Inicio</a>
+                <a href="#paquetes" class="nav-link">Paquetes</a>
+                <a href="#cotizar" class="nav-link">Cotizar</a>
+                <a href="https://wa.me/584127401944?text=Hola,%20quisiera%20más%20información%20sobre%20el%20servicio%20de%20bar%20móvil" target="_blank" class="btn btn-neon">
+                    <i class="fa-brands fa-whatsapp"></i> Cotizar por WhatsApp
+                </a>
+            </nav>
+
+            <div class="menu-toggle" id="menuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <i class="fa-solid fa-star"></i> Coctelería Premium para Eventos en Perú
+                </div>
+                <h1 class="hero-title">
+                    Llevamos la <span>Barra Premium</span> a tu Evento
+                </h1>
+                <p class="hero-subtitle">
+                    Disfruta de una experiencia de bar móvil de primer nivel. Brindamos bartenders expertos, cristalería de lujo y cócteles de autor diseñados para marcar la diferencia en tu celebración.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#cotizar" class="btn btn-solid">
+                        <i class="fa-regular fa-calendar-check"></i> Reservar Fecha
+                    </a>
+                    <a href="#paquetes" class="btn btn-neon">
+                        <i class="fa-solid fa-wine-glass"></i> Ver Paquetes
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Paquetes / Servicios -->
+    <section class="packages" id="paquetes">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Nuestros Planes</span>
+                <h2 class="section-title">Experiencias a tu Medida</h2>
+            </div>
+
+            <div class="packages-grid">
+                <!-- Tarjeta 1: Classic -->
+                <article class="package-card">
+                    <div class="package-img-container">
+                        <img src="https://images.unsplash.com/photo-1536935338788-846bb9981813?auto=format&fit=crop&q=80&w=600" alt="Paquete Classic" class="package-img">
+                        <span class="package-badge">Popular</span>
+                    </div>
+                    <div class="package-content">
+                        <h3 class="package-title">Paquete Classic</h3>
+                        <div class="package-price">S/. 1,200 <span>/ Base</span></div>
+                        <ul class="package-features">
+                            <li><i class="fa-solid fa-check"></i> 1 Bartender profesional</li>
+                            <li><i class="fa-solid fa-check"></i> Barra móvil estándar iluminada</li>
+                            <li><i class="fa-solid fa-check"></i> Cristalería clásica completa</li>
+                            <li><i class="fa-solid fa-check"></i> Carta de 4 tragos tradicionales</li>
+                            <li><i class="fa-solid fa-check"></i> Insumos y cristalería para 50 invitados</li>
+                        </ul>
+                        <button onclick="seleccionarPaquete('Paquete Classic')" class="btn btn-neon" style="width: 100%;">
+                            Seleccionar Plan
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Tarjeta 2: Premium Bodas -->
+                <article class="package-card" style="border-color: rgba(102, 252, 241, 0.3);">
+                    <div class="package-img-container">
+                        <img src="https://images.unsplash.com/photo-1470337458703-46ad1756a187?auto=format&fit=crop&q=80&w=600" alt="Paquete Premium Bodas" class="package-img">
+                        <span class="package-badge" style="background-color: var(--accent-neon); color: var(--bg-main);">Recomendado</span>
+                    </div>
+                    <div class="package-content">
+                        <h3 class="package-title">Premium Bodas</h3>
+                        <div class="package-price">S/. 2,500 <span>/ Base</span></div>
+                        <ul class="package-features">
+                            <li><i class="fa-solid fa-check"></i> 2 Bartenders + 1 Asistente</li>
+                            <li><i class="fa-solid fa-check"></i> Barra de lujo capitoné o rústica</li>
+                            <li><i class="fa-solid fa-check"></i> Cristalería fina de cristal templado</li>
+                            <li><i class="fa-solid fa-check"></i> 6 Tragos (Cocktails de autor & clásicos)</li>
+                            <li><i class="fa-solid fa-check"></i> Servicio personalizado para 100 invitados</li>
+                        </ul>
+                        <button onclick="seleccionarPaquete('Premium Bodas')" class="btn btn-solid" style="width: 100%;">
+                            Seleccionar Plan
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Tarjeta 3: Corporativo Deluxe -->
+                <article class="package-card">
+                    <div class="package-img-container">
+                        <!-- Imagen actualizada con excelente resolución y contraste para el ambiente corporativo -->
+                        <img src="https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&q=80&w=600" alt="Paquete Corporativo Deluxe" class="package-img">
+                        <span class="package-badge">Premium</span>
+                    </div>
+                    <div class="package-content">
+                        <h3 class="package-title">Corporativo Deluxe</h3>
+                        <div class="package-price">S/. 4,200 <span>/ Base</span></div>
+                        <ul class="package-features">
+                            <li><i class="fa-solid fa-check"></i> 3 Bartenders Mixólogos VIP</li>
+                            <li><i class="fa-solid fa-check"></i> Barra interactiva con pantallas LED</li>
+                            <li><i class="fa-solid fa-check"></i> Cristalería Premium e importada</li>
+                            <li><i class="fa-solid fa-check"></i> Carta personalizada de 8 tragos</li>
+                            <li><i class="fa-solid fa-check"></i> Capacidad hasta para 200 invitados</li>
+                        </ul>
+                        <button onclick="seleccionarPaquete('Corporativo Deluxe')" class="btn btn-neon" style="width: 100%;">
+                            Seleccionar Plan
+                        </button>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Formulario de Cotización Dinámico -->
+    <section class="booking" id="cotizar">
+        <div class="container">
+            <div class="booking-wrapper">
+                <div class="booking-info">
+                    <span class="section-tag" style="text-align: left;">Cotiza al instante</span>
+                    <h3>Planifica tu evento de forma personalizada</h3>
+                    <p>Completa el formulario y calcula una aproximación para tu evento. Te enviaremos el presupuesto formal de manera ágil a través de WhatsApp.</p>
+                    
+                    <div class="benefit-item">
+                        <div class="benefit-icon">
+                            <i class="fa-solid fa-clock"></i>
+                        </div>
+                        <div class="benefit-text">
+                            <h4>Atención Inmediata</h4>
+                            <p>Procesamos tus datos y nos comunicamos directamente para ajustar los detalles.</p>
+                        </div>
+                    </div>
+
+                    <div class="benefit-item">
+                        <div class="benefit-icon">
+                            <i class="fa-solid fa-champagne-glasses"></i>
+                        </div>
+                        <div class="benefit-text">
+                            <h4>Insumos de Primera</h4>
+                            <p>Licores importados, frutas seleccionadas e hielo cristalino garantizado.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="booking-form-container">
+                    <form id="quoteForm">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="name" class="form-label">Nombre Completo</label>
+                                <input type="text" id="name" class="form-input" placeholder="Tu nombre" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="eventType" class="form-label">Tipo de Evento</label>
+                                <select id="eventType" class="form-select" required>
+                                    <option value="" disabled selected>Selecciona</option>
+                                    <option value="Boda">Boda</option>
+                                    <option value="Corporativo">Corporativo</option>
+                                    <option value="Fiesta Privada">Fiesta Privada</option>
+                                    <option value="Cumpleaños">Cumpleaños</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="guests" class="form-label">Nro. de Invitados</label>
+                                <input type="number" id="guests" class="form-input" min="10" placeholder="Ej. 100" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="date" class="form-label">Fecha del Evento</label>
+                                <input type="date" id="date" class="form-input" required>
+                            </div>
+                            <div class="form-group form-group-full">
+                                <label for="packageSelect" class="form-label">Plan de Interés</label>
+                                <select id="packageSelect" class="form-select" required>
+                                    <option value="" disabled selected>Elige un paquete</option>
+                                    <option value="Paquete Classic (S/. 1,200)">Paquete Classic (S/. 1,200)</option>
+                                    <option value="Premium Bodas (S/. 2,500)">Premium Bodas (S/. 2,500)</option>
+                                    <option value="Corporativo Deluxe (S/. 4,200)">Corporativo Deluxe (S/. 4,200)</option>
+                                </select>
+                            </div>
+                            <div class="form-group form-group-full">
+                                <label for="notes" class="form-label">Detalles Adicionales (Opcional)</label>
+                                <textarea id="notes" class="form-input" rows="3" placeholder="Ej. Preferencias de tragos, ubicación del evento..."></textarea>
+                            </div>
+                            <div class="form-group form-group-full" style="margin-top: 1rem;">
+                                <button type="submit" class="btn btn-solid">
+                                    <i class="fa-brands fa-whatsapp"></i> Enviar Cotización a WhatsApp
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-logo-desc">
+                    <a href="#" class="logo">
+                        <i class="fa-solid fa-martini-glass-citrus"></i> ServiBarMan<span>.PE</span>
+                    </a>
+                    <p>Elevamos la categoría de tus eventos con un bar que captura miradas y deleita paladares. Operamos con los más altos estándares de calidad en Lima y todo el Perú.</p>
+                    <div class="social-icons">
+                        <a href="#" class="social-link"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" class="social-link"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fa-brands fa-tiktok"></i></a>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="footer-title font-accent">Navegación</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Inicio</a></li>
+                        <li><a href="#paquetes">Paquetes</a></li>
+                        <li><a href="#cotizar">Cotización</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="footer-title font-accent">Servicios</h3>
+                    <ul class="footer-links">
+                        <li><a href="#paquetes">Barra para Bodas</a></li>
+                        <li><a href="#paquetes">Eventos Corporativos</a></li>
+                        <li><a href="#paquetes">Fiestas Privadas</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="footer-title font-accent">Contacto</h3>
+                    <ul class="contact-info">
+                        <li><i class="fa-solid fa-location-dot"></i> Lima, Perú</li>
+                        <li><i class="fa-solid fa-phone"></i> +58 412-7401944</li>
+                        <li><i class="fa-solid fa-envelope"></i> reservas@servibarman.pe</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 ServiBarMan Perú. Todos los derechos reservados.</p>
+                <p>Desarrollado por <a href="#" style="color: var(--accent-neon); font-weight: 500;">Jorge Rossell</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Interactividad -->
+    <script>
+        // Menu de navegación móvil toggle
+        const menuToggle = document.getElementById('menuToggle');
+        const navMenu = document.getElementById('navMenu');
+
+        menuToggle.addEventListener('click', () => {
+            menuToggle.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+
+        // Cerrar menú al hacer click en un link
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                menuToggle.classList.remove('active');
+                navMenu.classList.remove('active');
+            });
+        });
+
+        // Resaltar link de navegación activo al hacer scroll
+        const sections = document.querySelectorAll('section, header');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= (sectionTop - 150)) {
+                    current = section.getAttribute('id') || '';
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').slice(1) === current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Función para seleccionar paquete desde la tarjeta
+        function seleccionarPaquete(packageName) {
+            const selectElement = document.getElementById('packageSelect');
+            for (let i = 0; i < selectElement.options.length; i++) {
+                if (selectElement.options[i].value.includes(packageName)) {
+                    selectElement.selectedIndex = i;
+                    break;
+                }
+            }
+            // Hacer scroll suave al formulario
+            document.getElementById('cotizar').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Procesar formulario y enviar a WhatsApp
+        const quoteForm = document.getElementById('quoteForm');
+
+        quoteForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const name = document.getElementById('name').value;
+            const eventType = document.getElementById('eventType').value;
+            const guests = document.getElementById('guests').value;
+            const date = document.getElementById('date').value;
+            const packageSelected = document.getElementById('packageSelect').value;
+            const notes = document.getElementById('notes').value || 'Ninguno';
+
+            // Formatear fecha de YYYY-MM-DD a DD/MM/YYYY
+            const formattedDate = date.split('-').reverse
